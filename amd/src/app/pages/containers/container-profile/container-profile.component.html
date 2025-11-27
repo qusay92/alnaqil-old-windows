@@ -1,0 +1,92 @@
+<div class="row">
+  <div class="col-md-12">
+    <button pButton pRipple type="button" icon="pi pi-angle-double-left" class="p-button-rounded p-button-text"
+      (click)="back()"></button>
+    <div class="card">
+
+      <div class="card-container">
+        <h5>{{'containerdetails' | translate}}</h5>
+        <div class="row">
+          <div class="col-md-6">
+            <p-galleria #galleria [(value)]="images" [responsiveOptions]="responsiveOptions"
+              [(activeIndex)]="activeIndex" [containerStyle]="{'max-width': '640px'}" [numVisible]="5" [circular]="true"
+              [showItemNavigators]="true" [showItemNavigatorsOnHover]="true" [transitionInterval]="3000"
+              [showThumbnails]="showThumbnails" [containerClass]="galleriaClass()">
+              <ng-template pTemplate="item" let-item>
+                <img [src]="item.previewImageSrc"
+                  [ngStyle]="{'width': !fullscreen ? '100%' : '', 'display': !fullscreen ? 'block' : ''}" />
+              </ng-template>
+              <ng-template pTemplate="thumbnail" let-item>
+                <div class="p-grid p-nogutter p-justify-center">
+                  <img [src]="item.thumbnailImageSrc" />
+                </div>
+              </ng-template>
+              <ng-template pTemplate="footer" let-item>
+                <div class="custom-galleria-footer">
+                  <button type="button" pButton icon="pi pi-list" (click)="onThumbnailButtonClick()"></button>
+                  <span *ngIf="images" class="title-container">
+                    <span>{{activeIndex + 1}}/{{images.length}}</span>
+                  </span>
+                  <button type="button" pButton [icon]="fullScreenIcon()" (click)="toggleFullScreen()"
+                    class="fullscreen-button"></button>
+                  <button *ngIf="hasPermission" type="button" pButton icon="pi pi-trash" (click)="deleteImage(images[activeIndex])"
+                    class=""></button>
+                </div>
+              </ng-template>
+            </p-galleria>
+            <button style="float: left; top: 5px;" pButton pRipple icon="pi pi-download"
+              pTooltip="{{'downloadallimages' | translate}}" class="p-button-primary p-mr-2 crud-header-btns"
+              (click)="download()"></button>
+            <button *ngIf="hasPermission" style="float: left; top: 5px; left: 2px;" pButton pRipple icon="pi pi-trash"
+              pTooltip="{{'deleteallimages' | translate}}" class="p-button-danger p-mr-2 crud-header-btns"
+              (click)="deleteAllImages()"></button>
+          </div>
+
+          <div class="col-md-6 list-data">
+            <ul class="list-group">
+              <li class="list-group-item">{{'bookno' | translate}} <span class="badge-span">{{container?.bookNo}}</span>
+              </li>
+              <li class="list-group-item">{{'serialnumber' | translate}} <span
+                  class="badge-span">{{container?.serialNumber}}</span>
+              </li>
+              <li class="list-group-item">{{'departuredate' | translate}} <span
+                  class="badge-span">{{container?.departureDate | date: 'dd/MM/yyyy'}}</span>
+              </li>
+              <li class="list-group-item">{{'arrivaldate' | translate}} <span
+                  class="badge-span">{{container?.arrivalDate | date: 'dd/MM/yyyy'}}</span>
+              </li>
+              <li class="list-group-item">{{'status' | translate}} <span
+                  class="badge-span">{{container?.containerStatusStr ? (container?.containerStatusStr | translate) : 'N/A'}}</span>
+              </li>
+              <li class="list-group-item">{{'destination' | translate}} <span
+                  class="badge-span">{{container?.destinationName ? container?.destinationName : 'N/A'}}</span>
+              </li>
+              <li class="list-group-item">{{'departureport' | translate}} <span
+                  class="badge-span">{{container?.departurePortName ? container?.departurePortName : 'N/A'}}</span>
+              </li>
+              <li class="list-group-item">{{'shippingcompany' | translate}} <span
+                  class="badge-span">{{container?.shippingCompanyName ? container?.shippingCompanyName : 'N/A'}}</span>
+              </li>
+              <li class="list-group-item">{{'autosvins' | translate}}
+                <ng-container *ngFor="let vin of container?.autoVinNos">
+                  <span class="badge-span">{{vin.text}}
+                    <br />
+                  </span>
+                  <br />
+                </ng-container>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<p-confirmDialog #cd [style]="{width: '500px'}">
+  <p-footer>
+    <button type="button" pButton icon="pi pi-times" label="{{'no' | translate}}" (click)="cd.reject()"></button>
+    <button type="button" pButton icon="pi pi-check" label="{{'yes' | translate}}" (click)="cd.accept()"></button>
+  </p-footer>
+</p-confirmDialog>

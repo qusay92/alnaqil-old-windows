@@ -1,0 +1,90 @@
+<link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+<div class="background-img hero-wrap" data-stellar-background-ratio="0.5">
+  <div class="container-fluid">
+    <input type="button" value="{{'aboutus' | translate}}" class="btn float-right login_btn" (click)="navigateTo(2)">
+    <input type="button" value="{{'login' | translate}}" class="btn float-right login_btn" (click)="navigateTo(1)">
+    <select #mySelect class="form-control btn float-right lang-ddl" (change)="OnCultureChange(mySelect.value)" [(ngModel)]="selectedCulture">
+      <option value="en">EN</option>
+      <option value="ar">AR</option>
+    </select>
+    <div class="hero-wrap" data-stellar-background-ratio="0.5">
+      <div class="aboutus-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+              <div class="aboutus">
+                <h2 class="aboutus-title">{{'aboutus' | translate}}</h2>
+                <p class="aboutus-text">
+                  {{'ammanaddress' | translate}}
+                  <br />
+                  {{'zarqaaddress' | translate}}
+                </p>
+                <p class="aboutus-text">
+                  {{'jordanmob' | translate}} :
+                  00962781272177
+                  <br />
+                  {{'iraqmob' | translate}} :
+                  009647710099930
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12">
+              <div class="aboutus-banner">
+                <img src="../../../assets/img/bg_215.jpg" alt="">
+              </div>
+            </div>
+            <div class="col-md-5 col-sm-6 col-xs-12" style="top: 20px;">
+              <div class="feature">
+                <div class="feature-box">
+                  <div class="clearfix">
+                    <div class="iconset">
+                      <span class="glyphicon glyphicon-cog icon"></span>
+                    </div>
+                    <div class="feature-content">
+                      <p>{{'about1' | translate}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-box">
+                  <div class="clearfix">
+                    <div class="iconset">
+                      <span class="glyphicon glyphicon-cog icon"></span>
+                    </div>
+                    <div class="feature-content">
+                      <p>{{'about2' | translate}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-box">
+                  <div class="clearfix">
+                    <div class="iconset">
+                      <span class="glyphicon glyphicon-cog icon"></span>
+                    </div>
+                    <div class="feature-content">
+                      <p>{{'about3' | translate}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-box">
+                  <div class="clearfix">
+                    <div class="iconset">
+                      <span class="glyphicon glyphicon-cog icon"></span>
+                    </div>
+                    <div class="feature-content">
+                      <p>{{'about4' | translate}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

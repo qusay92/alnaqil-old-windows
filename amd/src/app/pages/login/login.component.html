@@ -1,0 +1,42 @@
+<div class="background-img hero-wrap" style="min-height: 969px; background-image: url('../../../assets/img/bg_1.jpg');"
+  data-stellar-background-ratio="0.5">
+  <div class="container-fluid">
+    <input type="button" value="{{'aboutus' | translate}}" class="btn float-right login_btn" (click)="navigateTo(2)">
+    <input type="button" value="{{'login' | translate}}" class="btn float-right login_btn" (click)="navigateTo(1)">
+    <select #mySelect class="form-control btn float-right lang-ddl" (change)="OnCultureChange(mySelect.value)" [(ngModel)]="selectedCulture">
+      <option value="en">EN</option>
+      <option value="ar">AR</option>
+    </select>
+    <div class="hero-wrap">
+      <img src="../../../assets/img/color-logo.png" class="img-fluid" style="width: 220px;" alt="Responsive image">
+      <div class="container">
+        <div class="row no-gutters slider-text justify-content-start align-items-center">
+          <div class="col-md-6 d-flex align-items-end" style="color:#c7c7c7;">
+            <div class="text">
+              <h1 class="mb-4 shipping-desc">{{'now' | translate}} <span>{{'itiseasyforyou' | translate}}</span>
+                <span> {{'shippingyourcars' | translate}}</span></h1>
+            </div>
+          </div>
+          <div class="col-md-4 col-md-6 mt-0 mt-md-5 d-flex login-div">
+            <form action="#" class="request-form shipping-desc">
+              <h2 class="shipping-desc">{{'login' | translate}}</h2>
+              <div class="form-group">
+                <label for="" class="label">{{'username' | translate}}</label>
+                <input type="text" class="form-control" placeholder="{{'username' | translate}}" name="name"
+                  [(ngModel)]="name">
+              </div>
+              <div class="form-group">
+                <label for="" class="label">{{'password' | translate}}</label>
+                <input type="password" class="form-control" placeholder="{{'password' | translate}}" name="password"
+                  [(ngModel)]="password">
+              </div>
+              <div class="form-group" style="text-align: center;">
+                <input type="button" value="{{'login' | translate}}" class="btn login_btn" (click)="login($event)">
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

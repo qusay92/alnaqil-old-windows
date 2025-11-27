@@ -1,0 +1,305 @@
+<div class="row">
+  <div class="col-md-12">
+    <button pButton pRipple type="button" icon="pi pi-angle-double-left" class="p-button-rounded p-button-text"
+      (click)="back()"></button>
+    <div class="card">
+
+      <div class="card-container">
+        <h5>{{cardTitle}}</h5>
+        <p-tabView (onChange)="onTabChange($event)">
+          <p-tabPanel header="{{'details' | translate }}">
+            <div class="row">
+              <div class="col-md-6">
+                <p-galleria #galleria [(value)]="images" [(activeIndex)]="activeIndex"
+                  [responsiveOptions]="responsiveOptions" [containerStyle]="{'max-width': '640px'}" [numVisible]="5"
+                  [circular]="true" [showItemNavigators]="true" [showItemNavigatorsOnHover]="true"
+                  [transitionInterval]="3000" [showThumbnails]="showThumbnails" [containerClass]="galleriaClass()">
+                  <ng-template pTemplate="item" let-item>
+                    <img [src]="item.previewImageSrc"
+                      [ngStyle]="{'width': !fullscreen ? '100%' : '', 'display': !fullscreen ? 'block' : ''}" />
+                  </ng-template>
+                  <ng-template pTemplate="thumbnail" let-item>
+                    <div class="p-grid p-nogutter p-justify-center">
+                      <img [src]="item.thumbnailImageSrc" />
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="footer" let-item>
+                    <div class="custom-galleria-footer">
+                      <button type="button" pButton icon="pi pi-list" (click)="onThumbnailButtonClick()"></button>
+                      <span *ngIf="images" class="title-container">
+                        <span>{{activeIndex + 1}}/{{images.length}}</span>
+                      </span>
+                      <button type="button" pButton [icon]="fullScreenIcon()" (click)="toggleFullScreen()"
+                        class="fullscreen-button"></button>
+                      <button *ngIf="hasPermission" type="button" pButton icon="pi pi-trash" (click)="deleteImage(images[activeIndex])"
+                        class=""></button>
+                    </div>
+                  </ng-template>
+                </p-galleria>
+                <button style="float: left; top: 5px;" pButton pRipple icon="pi pi-download"
+                  pTooltip="{{'downloadallimages' | translate }}" class="p-button-primary p-mr-2 crud-header-btns"
+                  (click)="download()"></button>
+                <button *ngIf="hasPermission" style="float: left; top: 5px; left: 2px;" pButton pRipple icon="pi pi-trash"
+                  pTooltip="{{'deleteallimages' | translate}}" class="p-button-danger p-mr-2 crud-header-btns"
+                  (click)="deleteAllImages()"></button>
+              </div>
+
+              <div class="col-md-6 list-data">
+                <ul class="list-group">
+                  <li class="list-group-item">{{'name' | translate}} <span class="badge-span">{{auto?.name}}</span></li>
+                  <li class="list-group-item">{{'brand' | translate}} <span
+                      class="badge-span">{{auto?.brandName}}</span></li>
+                  <li class="list-group-item">{{'model' | translate}} <span class="badge-span">{{auto?.model}}</span>
+                  </li>
+                  <li class="list-group-item">{{'lot' | translate}} <span class="badge-span">{{auto?.lot}}</span></li>
+                  <li class="list-group-item">{{'vinno' | translate}} <span class="badge-span">{{auto?.vinNo}}</span>
+                  </li>
+                  <li class="list-group-item">{{'color' | translate}} <span class="badge-span">{{auto?.color}}</span>
+                  </li>
+                  <li class="list-group-item">{{'engine' | translate}} <span class="badge-span">{{auto?.engine}}</span>
+                  </li>
+                  <li class="list-group-item">{{'owner' | translate}} <span
+                      class="badge-span">{{auto?.buyerName}}</span></li>
+                  <li class="list-group-item">{{'buydate' | translate}} <span
+                      class="badge-span">{{auto?.buyDate | date: 'dd/MM/yyyy'}}</span></li>
+                  <li class="list-group-item">{{'auction' | translate}} <span
+                      class="badge-span">{{auto?.auctionName}}</span></li>
+                  <li class="list-group-item">{{'buyaccount' | translate}} <span
+                      class="badge-span">{{auto?.buyAccountName}}</span></li>
+                  <li class="list-group-item">{{'city' | translate}} <span class="badge-span">{{auto?.cityName}}</span>
+                  </li>
+                  <li class="list-group-item">{{'loadport' | translate}} <span
+                      class="badge-span">{{auto?.loadPortName}}</span></li>
+                  <li class="list-group-item">{{'status' | translate}} <span
+                      class="badge-span">{{auto?.carStatusStr | translate}}</span></li>
+                  <label class="cont-label">{{'containerinfo' | translate}}</label>
+                  <li class="list-group-item">{{'containerserial' | translate}} <span
+                      class="badge-span">{{auto?.containerSerial ? auto?.containerSerial : 'N/A'}}</span></li>
+                  <li class="list-group-item">{{'bookno' | translate}} <span
+                      class="badge-span">{{auto?.bookNo ? auto?.bookNo : 'N/A'}}</span></li>
+                  <li class="list-group-item">{{'destination' | translate}} <span
+                      class="badge-span">{{auto?.destinationName ? auto?.destinationName : 'N/A'}}</span></li>
+                  <li class="list-group-item">{{'departuredate' | translate}} <span
+                      class="badge-span">{{auto?.departureDate ? (auto?.departureDate | date: 'dd/MM/yyyy') : 'N/A'}}</span>
+                  </li>
+                  <li class="list-group-item">{{'arrivaldate' | translate}} <span
+                      class="badge-span">{{auto?.arrivalDate ? (auto?.arrivalDate | date: 'dd/MM/yyyy') : 'N/A'}}</span>
+                  </li>
+                  <li class="list-group-item">{{'loadcompany' | translate}} <span
+                      class="badge-span">{{auto?.shippingCompany ? auto?.shippingCompany : 'N/A'}}</span></li>
+                </ul>
+              </div>
+            </div>
+          </p-tabPanel>
+          <p-tabPanel header="{{'debitpayments' | translate }}">
+            <div class="row">
+              <div class="form-group col-md-4">
+                <label>{{'car' | translate}}</label>
+                <input type="text" class="form-control" disabled
+                  [ngModel]="auto?.brandName + ' ' + auto?.name + ' ' + auto?.model">
+              </div>
+              <div class="form-group col-md-4">
+                <label>{{'vinno' | translate}}</label>
+                <input type="text" class="form-control" disabled [ngModel]="auto?.vinNo">
+              </div>
+              <div class="form-group col-md-4">
+                <label>{{'buyer' | translate}}</label>
+                <input type="text" class="form-control" disabled [ngModel]="auto?.buyerName">
+              </div>
+            </div>
+
+            <div class="row">
+              <p-table #dt [resizableColumns]="true" [value]="paymentDetails" [rows]="25" [paginator]="true"
+                styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+                [(selection)]="selectedPayments" [rowHover]="true" dataKey="id"
+                currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}"
+                [showCurrentPageReport]="true">
+                <ng-template pTemplate="caption">
+                  <div class="p-d-flex p-ai-center p-jc-between">
+                    <h5 class="p-m-0"></h5>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-plus"
+                      class="p-button-primary p-mr-2 crud-header-btns" (click)="addPayment()"></button>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-trash"
+                      class="p-button-danger crud-header-btns table-delete-btn" (click)="deleteRows()"
+                      [disabled]="!selectedPayments || !selectedPayments.length"></button>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-print"
+                      class="p-button-info crud-header-btns table-delete-btn print-btn" (click)="print(1)"></button>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th *ngIf="hasPermission">
+                      <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }"
+                      class="table-header-row">{{col.header | translate}}</th>
+                    <th>
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-quto>
+                  <tr class="table-row" style="cursor: pointer;"
+                    [ngStyle]="{'background': (rowData['carStatus'] == 1) ? 'beige' : (rowData['carStatus'] == 2) ? 'mistyrose' : ''}">
+                    <td *ngIf="hasPermission">
+                      <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                    </td>
+                    <td *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                      <span class="p-column-title">{{col.header | translate}}</span>
+                      <span *ngIf="!col.dateColumn">{{rowData[col.field] | translate}}</span>
+                      <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                    </td>
+                    <td>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-pencil"
+                        pTooltip="{{'edit' | translate}}" class="p-button-rounded p-button-success p-mr-2 edit-btn"
+                        (click)="editRow(rowData)"></button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+
+            <div class="row" style="padding-top: 14px;">
+              <div class="col-md-12">
+                <ul class="list-group">
+                  <li *ngIf="paymentType == 1" class="list-group-item">{{'totalamount' | translate}} <span
+                      class="badge-span">{{totalAmount}}</span></li>
+                  <li class="list-group-item">{{'totalamount' | translate}} <span
+                      class="badge-span">{{totalPayed}}</span></li>
+                  <li *ngIf="paymentType == 1" class="list-group-item">{{'required' | translate}} <span
+                      class="badge-span">{{required}}</span></li>
+                </ul>
+              </div>
+            </div>
+          </p-tabPanel>
+          <p-tabPanel header="{{'creditpayments' | translate }}">
+            <div class="row">
+              <div class="form-group col-md-4">
+                <label>{{'car' | translate}}</label>
+                <input type="text" class="form-control" disabled
+                  [ngModel]="auto?.brandName + ' ' + auto?.name + ' ' + auto?.model">
+              </div>
+              <div class="form-group col-md-4">
+                <label>{{'vinno' | translate}}</label>
+                <input type="text" class="form-control" disabled [ngModel]="auto?.vinNo">
+              </div>
+              <div class="form-group col-md-4">
+                <label>{{'buyer' | translate}}</label>
+                <input type="text" class="form-control" disabled [ngModel]="auto?.buyerName">
+              </div>
+            </div>
+
+            <div class="row">
+              <p-table #dt [resizableColumns]="true" [value]="paymentDetails" [rows]="25" [paginator]="true"
+                styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+                [(selection)]="selectedPayments" [rowHover]="true" dataKey="id"
+                currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}"
+                [showCurrentPageReport]="true">
+                <ng-template pTemplate="caption">
+                  <div class="p-d-flex p-ai-center p-jc-between">
+                    <h5 class="p-m-0"></h5>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-plus"
+                      class="p-button-primary p-mr-2 crud-header-btns" (click)="addPayment()"></button>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-trash"
+                      class="p-button-danger crud-header-btns table-delete-btn" (click)="deleteRows()"
+                      [disabled]="!selectedPayments || !selectedPayments.length"></button>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-print"
+                      class="p-button-info crud-header-btns table-delete-btn print-btn" (click)="print(2)"></button>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th *ngIf="hasPermission">
+                      <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }"
+                      class="table-header-row">{{col.header | translate}}</th>
+                    <th>
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-quto>
+                  <tr class="table-row" style="cursor: pointer;"
+                    [ngStyle]="{'background': (rowData['carStatus'] == 1) ? 'beige' : (rowData['carStatus'] == 2) ? 'mistyrose' : ''}">
+                    <td *ngIf="hasPermission">
+                      <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                    </td>
+                    <td *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                      <span class="p-column-title">{{col.header | translate}}</span>
+                      <span *ngIf="!col.dateColumn">{{rowData[col.field] | translate}}</span>
+                      <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                    </td>
+                    <td>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-pencil"
+                        pTooltip="{{'edit' | translate}}" class="p-button-rounded p-button-success p-mr-2 edit-btn"
+                        (click)="editRow(rowData)"></button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+
+            <div class="row" style="padding-top: 14px;">
+              <div class="col-md-12">
+                <ul class="list-group">
+                  <li *ngIf="paymentType == 1" class="list-group-item">{{'totalamount' | translate}} <span
+                      class="badge-span">{{totalAmount}}</span></li>
+                  <li class="list-group-item">{{'totalpayed' | translate}} <span
+                      class="badge-span">{{totalPayed}}</span></li>
+                  <li *ngIf="paymentType == 1" class="list-group-item required-row">{{'required' | translate}} <span
+                      class="badge-span">{{required}}</span></li>
+                </ul>
+              </div>
+            </div>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="showDialog" [style]="{width: '470px', height: 'auto'}" header="{{'paymentdetails' | translate}}"
+  [modal]="true" styleClass="p-fluid">
+
+  <div class="p-field">
+    <div class="p-formgrid p-grid">
+      <div class="row">
+        <div class="col-md-12">
+          <label>{{'amount' | translate}}</label>
+          <input pInputText type="number" [(ngModel)]="paymentDetailsmodel.amount" placeholder=""
+            class="p-inputtext p-component" />
+        </div>
+        <div class="col-md-12">
+          <label>{{'paydate' | translate}}<span class="required-star"> *</span></label>
+          <p-calendar (onInput)="validationCheck()" [(ngModel)]="paymentDetailsmodel.payDate" [showIcon]="true"
+            inputId="icon" [appendTo]="'body'" [baseZIndex]="1050"></p-calendar>
+        </div>
+        <div class="col-md-12">
+          <label>{{'type' | translate}}<span class="required-star"> *</span></label>
+          <p-dropdown (onChange)="validationCheck()" [options]="(paymentType == 1) ? paymentTypes : paymentTypes"
+            [(ngModel)]="paymentDetailsmodel.buyType" [appendTo]="'body'" [baseZIndex]="1050"></p-dropdown>
+        </div>
+        <div class="col-md-12">
+          <label>{{'notes' | translate}}</label>
+          <textarea type="text" [(ngModel)]="paymentDetailsmodel.notes" placeholder=""
+            class="p-inputtext p-component"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="{{'cancel' | translate}}" icon="pi pi-times"
+      class="p-button-raised p-button-secondary" (click)="hideDialog()"></button>
+    <button pButton pRipple label="{{(paymentDetailsmodel.id > 0) ? ('update' | translate) : ('save' | translate)}}"
+      icon="pi pi-check" class="p-button-raised p-button-info" (click)="savePaymentDetails()"
+      [disabled]="disableSave"></button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog #cd [style]="{width: '500px'}">
+  <p-footer>
+    <button type="button" pButton icon="pi pi-times" label="{{'no' | translate}}" (click)="cd.reject()"></button>
+    <button type="button" pButton icon="pi pi-check" label="{{'yes' | translate}}" (click)="cd.accept()"></button>
+  </p-footer>
+</p-confirmDialog>

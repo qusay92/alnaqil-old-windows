@@ -1,0 +1,147 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+  
+        <div class="card-container">
+            <p-table #dt [value]="containers" [rows]="25" [paginator]="true" styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+            [(selection)]="selectedContainers" [rowHover]="true" dataKey="id"
+            currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}" [showCurrentPageReport]="true">
+            <ng-template pTemplate="caption">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    <h5 class="p-m-0">{{'managecontainers' | translate}}</h5>
+                    <span>
+                        <input pInputText type="text" [(ngModel)]="containerService.search" (input)="filterGlobal($event.target.value)" placeholder="{{'search...' | translate}}" class="search-input p-inputtext p-component"/>
+                    </span>
+                    <p-toggleButton *ngIf="hasPermission" [(ngModel)]="showArchive" pTooltip="{{showArchive ? ('showunarchived' | translate) : ('showarchived' | translate)}}" (onChange)="handleToggle($event)" [style]="{'height': '42px', 'left': '6px'}" onIcon="pi pi-check" offIcon="pi pi-times"></p-toggleButton>
+                    <button pButton pRipple pTooltip="{{'showsidemenu' | translate}}" (click)="visibleSidebar = true" class="p-button-warning crud-header-btns table-sidebar-btn" icon="pi pi-align-justify"></button>
+                    <button *ngIf="hasPermission" pButton pRipple class="p-button-primary crud-header-btns" icon="pi pi-plus" (click)="openNew()"></button>
+                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-trash" class="p-button-danger crud-header-btns table-delete-btn" (click)="deleteRows()" [disabled]="!selectedContainers || !selectedContainers.length"></button>      
+                    <button *ngIf="hasPermission" pButton pRipple pTooltip="{{'deleteimages' | translate}}" icon="fa fa-cut" class="p-button-secondary crud-header-btns table-delete-btn" (click)="deleteImages()" [disabled]="!selectedContainers || !selectedContainers.length" style="right: 6px;"></button>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                  <th *ngIf="hasPermission">
+                      <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                  </th>
+                  <th>
+                    #
+                  </th>
+                  <th *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '', 'width': (col.field == 'autoVinNos') ? '225px' : ''}" class="table-header-row">{{col.header | translate}}</th>
+                  <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-i="rowIndex" let-quto>
+                <tr class="table-row" style="cursor: pointer;" [ngStyle]="{'background': rowData['rowColor']}">
+                    <td *ngIf="hasPermission">
+                      <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                    </td>
+                    <td>
+                      {{i + 1}}
+                    </td>
+                    <td *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" (click)="onRowClick(rowData)">
+                      <span class="p-column-title">{{col.header | translate}}</span>
+                        <span *ngIf="!col.dateColumn && !col.imageColumn && !col.listColumn">{{rowData[col.field] | translate}}</span>
+                        <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                        <span *ngIf="col.listColumn" style="display: inline-grid;">
+                          <a *ngFor="let item of rowData[col.field]; let i=index" style="cursor: pointer;" (click)="onRowLinkClick(item)">
+                            {{item.text}}<span *ngIf="i != (rowData[col.field].length - 1)" style="color: black;">,</span>
+                            <br>
+                          </a>
+                        </span>
+                        <img *ngIf="col.imageColumn" src="{{rowData[col.field]}}" />
+                    </td>
+                    <td>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-pencil" pTooltip="{{'edit' | translate}}" class="p-button-rounded p-button-success p-mr-2" (click)="editRow(rowData)"></button>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-reply" pTooltip="{{showArchive ? ('unarchived' | translate) : ('archive' | translate)}}" class="p-button-rounded p-button-warning p-mr-2 arch-btn" (click)="archive(rowData)"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="showDialog" [style]="{width: '900px'}" header="{{'containerdetails' | translate}}" [modal]="true" styleClass="p-fluid">
+
+  <div class="p-field">
+      <div class="p-formgrid p-grid">
+          <div class="row">
+            <div class="col-md-4">
+              <label for="category2">{{'serialno' | translate}}<span class="required-star"> *</span></label>
+              <input (keyup)="validationCheck()" pInputText type="text" [(ngModel)]="model.serialNumber" placeholder="" class="p-inputtext p-component"/>
+            </div>
+            <div class="col-md-4">
+              <label for="category2">{{'bookno' | translate}}<span class="required-star"> *</span></label>
+              <input (keyup)="validationCheck()" pInputText type="text" [(ngModel)]="model.bookNo" placeholder="" class="p-inputtext p-component"/>
+            </div>
+            <div class="col-md-4">
+              <label for="category1">{{'departureport' | translate}}<span class="required-star"> *</span></label>
+              <p-dropdown (onChange)="validationCheck()" [options]="depaturePortList" [(ngModel)]="model.departurePortId"></p-dropdown>
+          </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+                <label for="category2">{{'destination' | translate}}<span class="required-star"> *</span></label>
+                <p-dropdown (onChange)="validationCheck()" [options]="destinationList" [(ngModel)]="model.destinationId"></p-dropdown>
+            </div>
+            <div class="col-md-4">
+              <label for="category2">{{'shippingcompany' | translate}}<span class="required-star"> *</span></label>
+              <p-dropdown (onChange)="validationCheck()" [options]="shippingCompanyList" [(ngModel)]="model.shippingCompanyId"></p-dropdown>
+            </div>
+            <div class="col-md-4">
+              <label for="category2">{{'autos' | translate}}</label>
+              <p-multiSelect [options]="autoList" [(ngModel)]="model.autoIds" placeholder="{{'select...' | translate}}"></p-multiSelect>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+                <label for="category3">{{'departuredate' | translate}}</label>
+                <p-calendar [(ngModel)]="model.departureDate" [showIcon]="true" inputId="icon" [appendTo]="'body'" [baseZIndex]="1050"></p-calendar>
+            </div>
+            <div class="col-md-4">
+              <label for="category3">{{'arrivaldate' | translate}}</label>
+              <p-calendar [(ngModel)]="model.arrivalDate" [showIcon]="true" inputId="icon" [appendTo]="'body'" [baseZIndex]="1050"></p-calendar>
+            </div>
+          </div>
+          <div class="row">
+          </div>
+          <div class="row">
+              <div class="col-md-12">
+                  <label for="category3">{{'uploadimages' | translate}}</label>
+                  <p-fileUpload #fileInput [name]="files" [multiple]="true" (onSelect)="onFileSelect($event)"
+                                  [showUploadButton]="false" [showCancelButton]="true" (onClear)="onUploadCancel()">
+                  </p-fileUpload>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="{{'cancel' | translate}}" icon="pi pi-times" class="p-button-raised p-button-secondary" (click)="hideDialog()"></button>
+    <button *ngIf="hasPermission" pButton pRipple label="{{(model.id > 0) ? ('update' | translate) : ('save' | translate)}}" icon="pi pi-check" class="p-button-raised p-button-info" (click)="saveContainer()" [disabled]="disableSave"></button>
+  </ng-template>
+</p-dialog>
+
+<p-sidebar [(visible)]="visibleSidebar" position="right" [baseZIndex]="10000" [modal]="false" [style]="{height: 'auto', top: '62px', minHeight: '100px'}">
+  <i (click)="onSideItemClick(null, 0)" class="pi pi-replay reload-all" style="padding-bottom: 10px; cursor: pointer;"></i>
+  <button (click)="visibleSidebar = false" style="visibility: hidden; padding-bottom: 10px;">{{'close' | translate}}</button>
+  <p-accordion [multiple]="true">
+      <p-accordionTab *ngFor="let item of sideMenuList" header="{{item.label}}">
+          <a (click)="onSideItemClick(item, 1)" style="cursor: pointer;">{{'awaitingload' | translate}}: </a><span class="p-badge">{{item.awaitingload}}</span>
+          <br>
+          <a (click)="onSideItemClick(item, 2)" style="cursor: pointer;">{{'departured' | translate}}: </a><span class="p-badge" (click)="onSideItemClick(item)">{{item.departured}}</span>
+          <br>
+          <a (click)="onSideItemClick(item, 3)" style="cursor: pointer;">{{'arrived' | translate}}: </a><span class="p-badge" (click)="onSideItemClick(item)">{{item.arrived}}</span>
+      </p-accordionTab>
+  </p-accordion>
+</p-sidebar>
+
+<p-confirmDialog #cd [style]="{width: '500px'}">
+  <p-footer>
+      <button type="button" pButton icon="pi pi-times" label="{{'no' | translate}}" (click)="cd.reject()"></button>
+      <button type="button" pButton icon="pi pi-check" label="{{'yes' | translate}}" (click)="cd.accept()"></button>
+  </p-footer>
+</p-confirmDialog>

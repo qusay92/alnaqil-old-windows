@@ -1,0 +1,171 @@
+
+<p-tabView (onChange)="onTabChange($event)">
+    <p-tabPanel header="{{'clients' | translate}}">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+            
+                    <div class="card-container">
+                        <p-table #dt [resizableColumns]="true" [value]="clients" [rows]="25" [paginator]="true" styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+                            [(selection)]="selectedClients" [rowHover]="true" dataKey="id"
+                            currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}" [showCurrentPageReport]="true">
+                            <ng-template pTemplate="caption">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    <h5 class="p-m-0">{{'manageclients' | translate}}</h5>
+                                    <span>
+                                        <input pInputText type="text" [(ngModel)]="clientService.search" (input)="filterGlobal($event.target.value)" placeholder="{{'search...' | translate}}" class="search-input p-inputtext p-component"/>
+                                    </span>
+                                    <button *ngIf="hasPermission" pButton pRipple class="p-button-primary crud-header-btns" icon="pi pi-plus" (click)="openNew()"></button>
+                                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-trash" class="p-button-danger crud-header-btns table-delete-btn" (click)="deleteRows()" [disabled]="!selectedClients || !selectedClients.length"></button>      
+                                    
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                <th *ngIf="hasPermission">
+                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                </th>
+                                <th *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                                <th></th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowData let-quto>
+                                <tr class="table-row" style="cursor: pointer;" [ngStyle]="{'background': (rowData['rowColor'] != '') ? (rowData['rowColor']) : ((rowData['carStatus'] == 1) ? '' : (rowData['carStatus'] == 2) ? '' : '#cedaff')}">
+                                    <td *ngIf="hasPermission">
+                                        <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                                    </td>
+                                    <td *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" (click)="onRowClick(rowData)">
+                                        <span class="p-column-title">{{col.header | translate}}</span>
+                                        <span *ngIf="!col.dateColumn && !col.imageColumn">{{rowData[col.field] | translate}}</span>
+                                        <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                                        <img *ngIf="col.imageColumn" src="{{rowData[col.field]}}" />
+                                    </td>
+                                    <td>
+                                    <button *ngIf="hasPermission" pButton pRipple icon="pi pi-pencil" pTooltip="{{'edit' | translate}}" class="p-button-rounded p-button-success p-mr-2" (click)="editRow(rowData)"></button>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="{{'clientsinfo' | translate}}">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-container">
+                        <p-table #dt [resizableColumns]="true" [value]="clientsInfo" [rows]="25" [paginator]="true" styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+                                [rowHover]="true" dataKey="id"
+                            currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}" [showCurrentPageReport]="true">
+                            <ng-template pTemplate="caption">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    <h5 class="p-m-0">{{'manageclients' | translate}}</h5>
+                                    <span>
+                                        <input pInputText type="text" [(ngModel)]="clientService.infoSearch" (input)="filterGlobalInfo($event.target.value)" placeholder="{{'search...' | translate}}" class="search-input p-inputtext p-component"/>
+                                    </span>
+                                    
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                <th *ngFor="let col of infoCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowData let-quto>
+                                <tr class="table-row" style="cursor: pointer;" [ngStyle]="{'background': (rowData['rowColor'] != '') ? (rowData['rowColor']) : ((rowData['carStatus'] == 1) ? '' : (rowData['carStatus'] == 2) ? '' : '#cedaff')}">
+                                    <td *ngFor="let col of infoCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" (click)="onRowClick(rowData)">
+                                        <span class="p-column-title">{{col.header | translate}}</span>
+                                        <span *ngIf="!col.dateColumn && !col.imageColumn">{{rowData[col.field] | translate}}</span>
+                                        <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                                        <img *ngIf="col.imageColumn" src="{{rowData[col.field]}}" />
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+            
+                <div class="card-container">
+                    <p-table #dt [resizableColumns]="true" [value]="footer" styleClass="p-datatable-responsive-demo">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th *ngFor="let col of footerCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowData let-quto>
+                            <tr class="table-row">
+                                <td *ngFor="let col of footerCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                                    <span class="p-column-title">{{col.header | translate}}</span>
+                                    <span>{{rowData[col.field] | translate}}</span>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+
+    </p-tabPanel>
+</p-tabView>
+
+<p-dialog [(visible)]="showDialog" [style]="{width: '900px'}" header="{{'clientdetails' | translate}}" [modal]="true" styleClass="p-fluid">
+
+  <div class="p-field">
+      <div class="p-formgrid p-grid">
+          <div class="row">
+              <div class="col-md-6">
+                  <label for="category2">{{'name' | translate}}<span class="required-star"> *</span></label>
+                  <input (keyup)="validationCheck()" pInputText type="text" [(ngModel)]="model.name" placeholder="" class="p-inputtext p-component"/>
+              </div>
+              <div class="col-md-6">
+                  <label for="category3">{{'username' | translate}}<span class="required-star"> *</span></label>
+                  <input (keyup)="validationCheck()" pInputText type="text" [(ngModel)]="model.userName" placeholder="" class="p-inputtext p-component"/>
+              </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+                <label for="category2">{{'mobile' | translate}}</label>
+                <input pInputText type="text" [(ngModel)]="model.mobile" placeholder="" class="p-inputtext p-component"/>
+            </div>
+            <div [ngClass]="(model.id > 0) ? 'col-md-5' : 'col-md-6'">
+                <label for="category1">{{'password' | translate}}<span class="required-star"> *</span></label>
+                <input (keyup)="validationCheck()" pInputText type="password" [(ngModel)]="model.password" [disabled]="!enableEditPassword" placeholder="" class="p-inputtext p-component" />
+            </div>
+            <div *ngIf="(model.id > 0)" class="col-md-1 edit-pass-checkbox">
+                <p-checkbox pTooltip="{{'editpassword' | translate}}" (onChange)="onEditPasswordChanged($event)" [(ngModel)]="editPasswordValue" binary="true" inputId="binary"></p-checkbox>
+            </div>
+          </div>
+          <div class="row">
+              <div class="col-md-12">
+                  <label for="category3">{{'address' | translate}}</label>
+                  <input pInputText type="text" [(ngModel)]="model.address" placeholder="" class="p-inputtext p-component"/>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="{{'cancel' | translate}}" icon="pi pi-times" class="p-button-raised p-button-secondary" (click)="hideDialog()"></button>
+    <button *ngIf="hasPermission" pButton pRipple label="{{(model.id > 0) ? ('update' | translate) : ('save' | translate)}}" icon="pi pi-check" class="p-button-raised p-button-info" (click)="saveClient()" [disabled]="disableSave"></button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog #cd [style]="{width: '500px'}">
+    <p-footer>
+        <button type="button" pButton icon="pi pi-times" label="{{'no' | translate}}" (click)="cd.reject()"></button>
+        <button type="button" pButton icon="pi pi-check" label="{{'yes' | translate}}" (click)="cd.accept()"></button>
+    </p-footer>
+</p-confirmDialog>

@@ -1,0 +1,69 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+  
+        <div class="card-container">
+            <p-table #dt [resizableColumns]="true" [value]="resources" [rows]="25" [paginator]="true" styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+            [(selection)]="selectedResources" [rowHover]="true" dataKey="id"
+            currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}" [showCurrentPageReport]="true">
+            <ng-template pTemplate="caption">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    <h5 class="p-m-0">{{'manageresources' | translate}}</h5>
+                    <span>
+                        <input pInputText type="text" [(ngModel)]="search" (input)="filterGlobal($event.target.value)" placeholder="{{'search...' | translate}}" class="search-input p-inputtext p-component"/>
+                    </span>
+                    <button *ngIf="hasPermission" pButton pRipple class="p-button-primary crud-header-btns" icon="pi pi-plus" (click)="openNew()"></button>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                  <th *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                  <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-quto>
+                <tr class="table-row">
+                    <td *ngFor="let col of cols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                        <span class="p-column-title">{{col.header | translate}}</span>
+                        <span>{{rowData[col.field]}}</span>
+                    </td>
+                    <td>
+                      <button *ngIf="hasPermission" pButton pRipple icon="pi pi-pencil" pTooltip="{{'edit' | translate}}" class="p-button-rounded p-button-success p-mr-2" (click)="editRow(rowData)"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="showDialog" [style]="{width: '500px'}" header="{{'resourcedetails' | translate}}" [modal]="true" styleClass="p-fluid">
+
+        <div class="p-field">
+            <div class="p-formgrid p-grid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="category2">{{'key' | translate}}<span class="required-star"> *</span></label>
+                        <input #key (keyup)="validationCheck()" (keyup.enter)="saveResource()" pInputText type="text" [(ngModel)]="model.key" placeholder="" class="p-inputtext p-component" [disabled]="isUpdate"/>
+                    </div>
+                    <div class="col-md-12">
+                      <label for="category2">{{'english' | translate}}<span class="required-star"> *</span></label>
+                      <input (keyup)="validationCheck()" (keyup.enter)="saveResource()" pInputText type="text" [(ngModel)]="model.english" placeholder="" class="p-inputtext p-component"/>
+                    </div>
+                    <div class="col-md-12">
+                        <label for="category1">{{'arabic' | translate}}<span class="required-star"> *</span></label>
+                        <input (keyup)="validationCheck()" (keyup.enter)="saveResource()" pInputText type="text" [(ngModel)]="model.arabic" placeholder="" class="p-inputtext p-component"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="{{'cancel' | translate}}" icon="pi pi-times" class="p-button-raised p-button-secondary" (click)="hideDialog()"></button>
+        <button *ngIf="hasPermission" pButton pRipple label="{{isUpdate ? ('update' | translate) : ('save' | translate)}}" icon="pi pi-check" class="p-button-raised p-button-info" (click)="saveResource()" [disabled]="disableSave"></button>
+    </ng-template>
+</p-dialog>
+
+<p-confirmDialog [style]="{width: '500px'}"></p-confirmDialog>

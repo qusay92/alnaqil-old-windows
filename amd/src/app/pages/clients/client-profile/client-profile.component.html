@@ -1,0 +1,105 @@
+<div class="row">
+  <div class="col-md-12">
+    <button pButton pRipple type="button" icon="pi pi-angle-double-left" class="p-button-rounded p-button-text" (click)="back()"></button>
+
+        <label>{{cardTitle}}</label>
+      
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+
+      <div class="card-container">
+        <p-table #dt [resizableColumns]="true" [value]="header" styleClass="p-datatable-responsive-demo">
+            <ng-template pTemplate="header">
+                <tr>
+                  <th *ngFor="let col of headerCols" style="width: 200px;" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-quto>
+                <tr class="table-row">
+                    <td *ngFor="let col of headerCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                      <span class="p-column-title">{{col.header | translate}}</span>
+                      <span>{{rowData[col.field] | translate}}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+
+      <div class="card-container">
+        <p-table #dt [resizableColumns]="true" [value]="details" [rows]="25" [paginator]="true" styleClass="p-datatable-responsive-demo" [paginator]="true" [rowsPerPageOptions]="[5,10,25,50]"
+                  [rowHover]="true" dataKey="id"
+                  currentPageReportTemplate="{{'showing' | translate}} {first} {{'to' | translate}} {last} {{'of' | translate}} {totalRecords} {{'entries' | translate}}" [showCurrentPageReport]="true">
+        <ng-template pTemplate="caption">
+            <div class="p-d-flex p-ai-center p-jc-between">
+                <h5 class="p-m-0">{{'details' | translate}}</h5>
+                <span>
+                    <input pInputText type="text" [(ngModel)]="search" (input)="filterGlobal($event.target.value)" placeholder="{{'search...' | translate}}" class="search-input p-inputtext p-component"/>
+                </span>
+                
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+              <th *ngFor="let col of detailsCols" style="width: 200px;" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-quto>
+            <tr class="table-row">
+                <td *ngFor="let col of detailsCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                  <span class="p-column-title">{{col.header | translate}}</span>
+                  <span *ngIf="!col.dateColumn">{{rowData[col.field] | translate}}</span>
+                  <span *ngIf="col.dateColumn">{{rowData[col.field] | date: 'dd/MM/yyyy'}}</span>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    </div>
+      
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+
+      <div class="card-container">
+        <p-table #dt [resizableColumns]="true" [value]="footer" styleClass="p-datatable-responsive-demo">
+            <ng-template pTemplate="header">
+                <tr>
+                  <th *ngFor="let col of footerCols" style="width: 200px;" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }" class="table-header-row">{{col.header | translate}}</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-quto>
+                <tr class="table-row">
+                    <td *ngFor="let col of footerCols" [ngStyle]="{'display': (col.field == 'id') ? 'none' : '' }">
+                      <span class="p-column-title">{{col.header | translate}}</span>
+                      <span>{{rowData[col.field] | translate}}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<p-confirmDialog #cd [style]="{width: '500px'}">
+  <p-footer>
+      <button type="button" pButton icon="pi pi-times" label="{{'no' | translate}}" (click)="cd.reject()"></button>
+      <button type="button" pButton icon="pi pi-check" label="{{'yes' | translate}}" (click)="cd.accept()"></button>
+  </p-footer>
+</p-confirmDialog>

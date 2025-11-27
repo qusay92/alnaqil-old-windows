@@ -1,0 +1,172 @@
+/* Made with love by Mutiullah Samim*/
+
+@import url('https://fonts.googleapis.com/css?family=Numans');
+
+html,
+body {
+  background-image: url('http://getwallpapers.com/wallpaper/full/a/5/d/544750.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100%;
+  font-family: 'Numans', sans-serif;
+}
+
+.login-div {
+  padding-top: 40px;
+}
+
+.container {
+  padding-top: 60px;
+}
+
+.lang-ddl {
+  font-size: smaller;
+  width: 74px;
+  height: 39px;
+  background: #ffc312;
+  color: #000006;
+  padding-right: 6px;
+}
+
+.container {
+  height: 100%;
+  align-content: center;
+}
+
+.shipping-desc {
+  font-family: 'Montserrat';
+}
+
+.card {
+  height: 250px;
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 400px;
+  background-color: transparent !important;
+  border: 1px solid #8fe4e8;
+}
+
+.social_icon span {
+  font-size: 60px;
+  margin-left: 10px;
+  color: #FFC312;
+}
+
+.social_icon span:hover {
+  color: white;
+  cursor: pointer;
+}
+
+.card-header h3 {
+  color: white;
+}
+
+.social_icon {
+  position: absolute;
+  right: 20px;
+  top: -45px;
+}
+
+.input-group-prepend {
+  width: 50px;
+  background-color: #FFC312;
+  color: black;
+  border: 0 !important;
+}
+
+input:focus {
+  outline: 0 0 0 0 !important;
+  box-shadow: 0 0 0 0 !important;
+
+}
+
+.remember {
+  color: white;
+}
+
+.remember input {
+  width: 20px;
+  height: 20px;
+  margin-left: 15px;
+  margin-right: 5px;
+}
+
+.login_btn {
+  color: black;
+  background-color: #FFC312;
+  width: 100px;
+}
+
+.login_btn:hover {
+  color: black;
+  background-color: white;
+}
+
+.links {
+  color: white;
+}
+
+.links a {
+  margin-left: 4px;
+}
+
+.company-name {
+  color: #8fe4e8;
+  font-weight: 700;
+  font-size: xx-large;
+  font-family: monospace;
+  padding-right: 180px;
+}
+
+.com-name-div {
+  padding-top: 100px;
+  padding-left: 180px;
+  text-align: center;
+}
+
+@media screen and (max-width: 100rem) {
+  .background-img {
+    width: fit-content;
+  }
+}
+
+.hero-wrap {
+  background-position: 50% 0%;
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.ftco-animate {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ftco-animate {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.request-form {
+  background: #fff;
+  padding: 30px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  border-radius: 5px;
+  -webkit-box-shadow: 0px 10px 31px -21px rgb(0 0 0 / 33%);
+  -moz-box-shadow: 0px 10px 31px -21px rgba(0, 0, 0, 0.33);
+  box-shadow: 0px 10px 31px -21px rgb(0 0 0 / 33%);
+}
+
+.fadeInUp {
+  -webkit-animation-name: fadeInUp;
+  animation-name: fadeInUp;
+}
+
+.ftco-animated {
+  -webkit-animation-duration: .5s;
+  animation-duration: .5s;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+}
